@@ -358,9 +358,128 @@ Connect the power adapter from the socket:
  ## GATEWAY UNIT
   -  Power the Arduino Mega 2560 via USB programming port using a PC
 
-## WIFI MODULE + SERVER CONNECTIONS
-* Make sure you install the node MCU drivers from the file titled "CP210xVCPInstaller_64.exe"
-  - Download the Blynk IoT app from Play Store and create an account. The BLYNK_AUTH_TOKEN, BLYNK_TEMPLATE_ID & BLYNK_TEMPLATE_NAME will be required in the nodeMCU (WiFi module) code
-  - Open a browser, search for 'ThingSpeak by MathWorks', create an account and obtain an API key. ThIS key will also be required in the nodeMCU code
+## BLYNK IOT SETUP
+* NOTE: Make sure you install the NodeMCU drivers from the file titled "CP210xVCPInstaller_64.exe" *
+  
+
+## Step 1: Create a Blynk Account
+
+1. Download the **Blynk IoT** app from the Google Play Store or Apple App Store.
+2. Open the app.
+3. Sign up using your email address.
+4. Verify your email.
+5. Log in to the app.
+
+---
+
+## Step 2: Create a New Template
+
+1. Tap **Developer Zone**.
+2. Select **Templates**.
+3. Tap **New Template (+)**.
+
+Fill in the following:
+
+* **Template Name:** Fault Detection System
+* **Hardware:** ESP8266
+* **Connection Type:** WiFi
+
+Tap **Done**.
+
+---
+
+## Step 3: Create a Device
+
+1. Open the template you created.
+2. Tap **Create Device**.
+3. Give it a name such as:
+
+```
+LoRaWAN fault system
+```
+
+4. Tap **Create**.
+
+Blynk automatically generates:
+
+* Template ID
+* Device Name
+* Authentication Token
+
+Keep these safe—they will be used in your NodeMCU program.
+
+---
+
+## Step 4: Create Datastreams
+
+Inside the template, open **Datastreams** and create Virtual Pins.
+
+| Name            | Virtual Pin | Data Type |
+| --------------- | ----------- | --------- |
+| Phase A Current | V0          | Double    |
+| Phase B Current | V1          | Double    |
+| Phase C Current | V2          | Double    |
+| Phase A Voltage | V3          | Double    |
+| Phase B Voltage | V4          | Double    |
+| Phase C Voltage | V5          | Double    |
+| Fault Status    | V6          | String    |
+| Fire Status     | V7          | String    |
+| GPS Latitude    | V8          | Double    |
+| GPS Longitude   | V9          | Double    |
+
+
+These virtual pins match the values your Arduino Mega sends to the NodeMCU.
+
+---
+
+## Step 5: Design the Dashboard
+
+Go to the **Web Dashboard** or the **Mobile Dashboard** and add widgets.
+
+Recommended layout:
+
+| Widget | Datastream |
+| ------ | ---------- |
+| Gauge  | V0         |
+| Gauge  | V1         |
+| Gauge  | V2         |
+| Gauge  | V3         |
+| Gauge  | V4         |
+| Gauge  | V5         |
+| Label  | V6         |
+| LED    | V7         |
+| Map    | V8 & V9    |
+| LED    | V10        |
+
+You can also use **Value Display** widgets for current and voltage readings and **Event Notifications** for faults.
+
+---
+
+
+## Step 7: Install Required Libraries
+
+In the Arduino IDE, install:
+
+* Blynk
+* ESP8266 Boards
+* ESP8266WiFi
+
+---
+
+## Step 8: Upload the NodeMCU Program
+
+Your NodeMCU should:
+
+1. Connect to Wi-Fi.
+2. Connect to the Blynk Cloud.
+3. Receive serial data from the Arduino Mega.
+4. Parse the received data.
+5. Update the Blynk datastreams.
+
+
+    ## THINGSPEAK
+  - Open https://thingspeak.mathworks.com/ in a browser (Microsoft Edge recommended)
+  - create an account, create a channel and obtain an API key. This key is required to write data to your channel. Fill it in the NodeMCU code in the indicated setup section
+  - Add visualisations in your channel in the order IA, IB, IC, VA, VB, VC, Fire
 
   - After setup, you should be able to view the readings on both the server and the application.
