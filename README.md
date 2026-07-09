@@ -335,7 +335,7 @@ Connect the power adapter from the socket:
 - The live wire of the adapter has thick horizontal white strips. Connect it to the Live terminal (the 3 screws on the left) 
 - The neutral wire of the adapter is purely black. Connect it to the Neutral terminal (the 3 screws on the right)
 
-** FAULT DETECTION UNIT (SENSOR NODE)
+## FAULT DETECTION UNIT (SENSOR NODE)
 - Power the Arduino Uno via USB programming port using a PC
 - All ACS712 current sensors should indicate a red light when on
 
