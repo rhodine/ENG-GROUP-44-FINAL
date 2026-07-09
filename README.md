@@ -10,7 +10,8 @@ FAULT DETECTION UNIT
   -  Power the Arduino Mega 2560 via USB using a PC
 
 WIFI MODULE + SERVER CONNECTIONS
+Make sure you install the node MCU drivers from the file titled "CP210xVCPInstaller_64.exe"
   - Download the Blynk IoT app from Play Store and create an account. The BLYNK_AUTH_TOKEN, BLYNK_TEMPLATE_ID & BLYNK_TEMPLATE_NAME will be required in the nodeMCU (WiFi module) code
-  - Open browser search for 'ThingSpeak by MathWorks', create an account and obtain an API key. The key will also be required in the nodeMCU code
+  - Open a browser, search for 'ThingSpeak by MathWorks', create an account and obtain an API key. ThIS key will also be required in the nodeMCU code
 
   - After setup, you should be able to view the readings on both the server and the application.
