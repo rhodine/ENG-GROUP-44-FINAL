@@ -1,7 +1,23 @@
 # ENG-GROUP-44-FINAL
-This repository contains all the project setup &amp; logic code for the final year project of engineering group 44 (UICT) titled "Fault Detection &amp; Alert System for overhead transmission lines using IoT connectivity (LoRaWAN) in Uganda
+This repository contains all the project setup &amp; logic code for the final year project of engineering group 44 (UICT) 
 
-## Prototype Setup Explanation
+## PROJECT TITLE: Fault Detection &amp; Alert System in overhead transmission lines using IoT connectivity (LoRaWAN) in Uganda
+
+## PROBLEM
+Frequent faults on Uganda’s overhead transmission lines cause prolonged power outages.
+ Existing methods such as SCADA and manual inspections are complex, costly, slow and imprecise.
+ Power instability affects businesses and contributes to significant economic losses. ( 5 -10% according to World bank)
+ Maintenance crews face delays and safety risks during fault localization.
+ 
+## SOLUTION
+ Developing an IoT-based real-time fault detection and alert system using LoRaWAN.
+ Deploy sensor nodes to monitor current & voltage
+ Transmit data through LoRaWAN gateways to a cloud dashboard and IoT mobile app.
+ Provide instant alerts to maintenance crews and precise fault localization for rapid response.
+This will benefit final consumers by providing reliable power reducing losses and increase power demand for UETCL
+
+
+## Prototype Setup Instructions
 
 ## 1. FAULT DETECTION UNIT
 # Components Used
