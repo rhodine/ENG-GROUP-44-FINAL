@@ -1,15 +1,15 @@
 # ENG-GROUP-44-FINAL
 This repository contains all the project setup &amp; logic code for the final year project of engineering group 44 (UICT) titled "Fault Detection &amp; Alert System for overhead transmission lines using IoT connectivity (LoRaWAN) in Uganda
 
-# Prototype Setup Explanation
+## Prototype Setup Explanation
 
-1. FAULT DETECTION UNIT
-## Components Used
+## 1. FAULT DETECTION UNIT
+# Components Used
 
 The sensor node comprises the following components:
 
 * Arduino Uno R3
-* RFM95W-915S2 LoRa Transceiver Module (915 MHz)
+* RFM95W LoRa Transceiver Module (915 MHz)
 * Three ACS712 30 A Current Sensors
 * Three DC Voltage Sensor Modules
 * Flame Sensor Module
@@ -36,9 +36,9 @@ The Uno was selected because it provides adequate analog and digital input pins,
 
 ---
 
-# 2. RFM95W-915S2 LoRa Module
+# 2. RFM95W LoRa Module
 
-The **RFM95W-915S2** provides long-range wireless communication between the sensor node and the gateway.
+The **RFM95W** provides long-range wireless communication between the sensor node and the gateway.
 
 Once the Arduino detects a fault, it transmits the measured parameters through the LoRa module operating at **915 MHz**.
 
@@ -87,7 +87,6 @@ These sensors are used to detect:
 
 * Normal load current
 * Open-circuit faults
-* Over-current conditions
 * Line-to-line faults
 * Line-to-ground faults
 
@@ -120,7 +119,6 @@ The voltage sensors enable detection of:
 * Voltage loss
 * Open circuit conditions
 * Line-to-ground faults
-* Voltage imbalance
 * Supply interruption
 
 ---
@@ -168,15 +166,6 @@ The three lamps are labelled:
 
 The sensor node is powered using a regulated **12 V DC power supply**.
 
-From the circuit diagram:
-
-* The lamps are supplied with **12 V DC**.
-* The Arduino Uno receives a regulated **5 V supply**.
-* The voltage sensors and flame sensor also operate from the 5 V supply.
-* The LoRa module operates at **3.3 V**.
-* All components share a common ground to ensure accurate sensor measurements and reliable communication.
-
----
 
 # 8. Fault Detection Process
 
@@ -194,63 +183,26 @@ The Arduino continuously executes the following sequence:
    * Voltage values
    * Fault type
    * Flame sensor status
-   * GPS location (if integrated)
+   * GPS coordinates (already included in the code specifically for this prototype)
+     
 8. Transmit the packet through the RFM95 LoRa module.
 9. Return to continuous monitoring.
 
----
 
-
-# 9. Data Flow Diagram
-
-```text
-12 V Power Supply
-        │
-        ▼
- Three Simulated Transmission Lines
- (Lamp A, Lamp B, Lamp C)
-        │
-        ├──────────────┐
-        │              │
-        ▼              ▼
-Current Sensors   Voltage Sensors
-        │              │
-        └──────┬───────┘
-               ▼
-         Arduino Uno R3
-               ▲
-               │
-        Flame Sensor
-               │
-               ▼
-     Fault Detection Algorithm
-               │
-               ▼
-     RFM95 LoRa Transmitter
-               │
-        Wireless Transmission
-               ▼
-       LoRaWAN Gateway Unit
-```
-
----
-
-# 10. Operational Summary
+# 9. Operational Summary
 The Fault Detection Sensor Node serves as the primary monitoring unit of the prototype. It continuously acquires current, voltage, and fire detection data from the simulated three-phase transmission line using the ACS712 current sensors, voltage sensor modules, and flame sensor. The Arduino Uno processes these measurements to identify fault conditions such as open circuits, line-to-ground faults, line-to-line faults and fire incidents. Upon detecting an abnormal condition, the Arduino formats the sensor data into a LoRa message and transmits it through the RFM95W-915S2 transceiver operating at 915 MHz. This information is received by the LoRaWAN gateway, enabling real-time remote monitoring, rapid fault identification, and timely maintenance intervention.
 
 
-## GATEWAY UNIT #3
+## GATEWAY UNIT
 ### Components Used
 
 The gateway consists of the following major components:
 
 * **Arduino Mega 2560**
-* **RFM95W-915S2 LoRa Transceiver Module (915 MHz)**
+* **RFM95W LoRa Transceiver Module (915 MHz)**
 * **ESP8266 NodeMCU Wi-Fi Module**
-* **5 V Power Supply**
 * Connecting wires
 
----
 
 ## 1. Arduino Mega 2560
 
@@ -259,8 +211,7 @@ The **Arduino Mega 2560** serves as the central controller of the gateway. Its m
 * Receiving fault packets from the LoRa module.
 * Decoding and processing received information.
 * Communicating with the ESP8266 NodeMCU.
-* Triggering alarms (such as a buzzer) whenever a fault message is received.
-* Forwarding data for cloud storage and visualization.
+* Forwarding data to IoT app and server for visualization.
 
 The Mega was selected because it provides:
 
@@ -271,9 +222,9 @@ The Mega was selected because it provides:
 
 ---
 
-## 2. LoRa Module (RFM95W-915S2)
+## 2. LoRa Module (RFM95W)
 
-The **RFM95W-915S2** is the wireless communication module operating at **915 MHz**.
+The **RFM95W** is the wireless communication module operating at **915 MHz**.
 
 Its function is to receive long-range wireless packets transmitted by the remote sensor node installed on the transmission line.
 
@@ -302,7 +253,7 @@ The **ESP8266 NodeMCU** provides Wi-Fi connectivity.
 
 After the Arduino Mega receives and processes LoRa messages, the information is transmitted to the NodeMCU using serial communication.
 
-The NodeMCU then uploads the information to an IoT cloud platform such as **ThingSpeak** or **Blynk IoT**.
+The NodeMCU then uploads the information to an IoT cloud platform such as **ThingSpeak** and **Blynk IoT**.
 
 Typical transmitted information includes:
 
@@ -311,7 +262,7 @@ Typical transmitted information includes:
 * Current value
 * Voltage value
 * GPS coordinates
-* Date and time of occurrence
+* Date and time of occurrence on ThingSpeak server
 
 ### Serial Connections
 
@@ -326,19 +277,6 @@ The Mega uses its dedicated **Serial1** port, leaving the USB serial port availa
 
 ---
 
-## 4. Power Supply
-
-The gateway is powered from a regulated **5 V DC source**.
-
-From the diagram:
-
-* The **Arduino Mega** receives the 5 V supply.
-* The **NodeMCU VIN** pin is connected to the same 5 V source.
-* All modules share a **common ground (GND)**.
-
-A common ground is essential for proper communication between the Mega, LoRa module, and NodeMCU.
-
----
 
 ## 5. Communication Flow
 
@@ -392,16 +330,20 @@ Remote User Dashboard
 The gateway acts as the communication bridge between the remote monitoring station and the sensor node. It receives fault information via LoRa, processes the incoming data using the Arduino Mega, and forwards the information through the ESP8266 NodeMCU to an internet-based monitoring platform. This arrangement enables real-time fault reporting over long distances while keeping power consumption at the sensor node low. The use of LoRa communication provides reliable long-range transmission, whereas the NodeMCU extends the system to the Internet of Things (IoT), allowing maintenance personnel to monitor transmission line conditions remotely and respond quickly to faults.
 
 
-**SETUP**
-FAULT DETECTION UNIT
-- Power the Arduino Uno via USB using a PC
+## POWER CONNECTION SETUP
+Connect the power adapter from the socket: 
+- The live wire of the adapter has thick horizontal white strips. Connect it to the Live terminal (the 3 screws on the left) 
+- The neutral wire of the adapter is purely black. Connect it to the Neutral terminal (the 3 screws on the right)
+
+** FAULT DETECTION UNIT (SENSOR NODE)
+- Power the Arduino Uno via USB programming port using a PC
 - All ACS712 current sensors should indicate a red light when on
 
-  GATEWAY UNIT
-  -  Power the Arduino Mega 2560 via USB using a PC
+ ## GATEWAY UNIT
+  -  Power the Arduino Mega 2560 via USB programming port using a PC
 
-WIFI MODULE + SERVER CONNECTIONS
-Make sure you install the node MCU drivers from the file titled "CP210xVCPInstaller_64.exe"
+## WIFI MODULE + SERVER CONNECTIONS
+* Make sure you install the node MCU drivers from the file titled "CP210xVCPInstaller_64.exe"
   - Download the Blynk IoT app from Play Store and create an account. The BLYNK_AUTH_TOKEN, BLYNK_TEMPLATE_ID & BLYNK_TEMPLATE_NAME will be required in the nodeMCU (WiFi module) code
   - Open a browser, search for 'ThingSpeak by MathWorks', create an account and obtain an API key. ThIS key will also be required in the nodeMCU code
 
